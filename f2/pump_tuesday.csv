@@ -1,0 +1,8 @@
+Station: P01
+Sampling interval: 60 s
+Date: 2027-01-19
+time;sensor_id;flow_L_s;pressure_bar;temperature_C
+08:00;S01;52.3;2.1;12.5
+08:00;S02;54.1;2.4;13.1
+08:01;S01;48.5;2.3;12.9
+08:01;S02;56.2;2.6;13.3
