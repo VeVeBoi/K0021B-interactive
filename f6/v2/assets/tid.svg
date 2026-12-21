@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="612.96pt" height="143.6064pt" viewBox="0 0 612.96 143.6064" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-21T13:42:32.380731</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 143.6064 
+L 612.96 143.6064 
+L 612.96 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 16.6008 14.160873 
+L 194.4408 14.160873 
+Q 199.1832 14.160873 199.1832 18.241745 
+L 199.1832 47.828073 
+Q 199.1832 51.908945 194.4408 51.908945 
+L 16.6008 51.908945 
+Q 11.8584 51.908945 11.8584 47.828073 
+L 11.8584 18.241745 
+Q 11.8584 14.160873 16.6008 14.160873 
+z
+" clip-path="url(#pf01f6f09f0)" style="fill: #2657a1"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 16.6008 53.949382 
+L 194.4408 53.949382 
+Q 199.1832 53.949382 199.1832 58.030255 
+L 199.1832 123.324218 
+Q 199.1832 127.405091 194.4408 127.405091 
+L 16.6008 127.405091 
+Q 11.8584 127.405091 11.8584 123.324218 
+L 11.8584 58.030255 
+Q 11.8584 53.949382 16.6008 53.949382 
+z
+" clip-path="url(#pf01f6f09f0)" style="fill: #e8f2f7"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 216.9672 14.160873 
+L 394.8072 14.160873 
+Q 399.5496 14.160873 399.5496 18.241745 
+L 399.5496 47.828073 
+Q 399.5496 51.908945 394.8072 51.908945 
+L 216.9672 51.908945 
+Q 212.2248 51.908945 212.2248 47.828073 
+L 212.2248 18.241745 
+Q 212.2248 14.160873 216.9672 14.160873 
+z
+" clip-path="url(#pf01f6f09f0)" style="fill: #08756d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 216.9672 53.949382 
+L 394.8072 53.949382 
+Q 399.5496 53.949382 399.5496 58.030255 
+L 399.5496 123.324218 
+Q 399.5496 127.405091 394.8072 127.405091 
+L 216.9672 127.405091 
+Q 212.2248 127.405091 212.2248 123.324218 
+L 212.2248 58.030255 
+Q 212.2248 53.949382 216.9672 53.949382 
+z
+" clip-path="url(#pf01f6f09f0)" style="fill: #e8f2f7"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 417.3336 14.160873 
+L 595.1736 14.160873 
+Q 599.916 14.160873 599.916 18.241745 
+L 599.916 47.828073 
+Q 599.916 51.908945 595.1736 51.908945 
+L 417.3336 51.908945 
+Q 412.5912 51.908945 412.5912 47.828073 
+L 412.5912 18.241745 
+Q 412.5912 14.160873 417.3336 14.160873 
+z
+" clip-path="url(#pf01f6f09f0)" style="fill: #122b48"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 417.3336 53.949382 
+L 595.1736 53.949382 
+Q 599.916 53.949382 599.916 58.030255 
+L 599.916 123.324218 
+Q 599.916 127.405091 595.1736 127.405091 
+L 417.3336 127.405091 
+Q 412.5912 127.405091 412.5912 123.324218 
+L 412.5912 58.030255 
+Q 412.5912 53.949382 417.3336 53.949382 
+z
+" clip-path="url(#pf01f6f09f0)" style="fill: #e8f2f7"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="105.5208" y="36.383659" transform="rotate(-0 105.5208 36.383659)">Före blandning</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #122b48" transform="translate(57.950956 87.553752)">Vatten, cement</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #122b48" transform="translate(68.500644 99.871346)">Beräkna vct</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="305.8872" y="36.252409" transform="rotate(-0 305.8872 36.252409)">Dag 7</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #122b48" transform="translate(271.934153 87.375002)">Tidigt prov</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #122b48" transform="translate(249.434856 99.964158)">Ny prognos möjlig</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle; fill: #ffffff" x="506.2536" y="36.252409" transform="rotate(-0 506.2536 36.252409)">Dag 28</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #122b48" transform="translate(471.887194 87.417971)">Hållfasthet</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; fill: #122b48" transform="translate(445.642741 99.921189)">Facit för prognosen</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf01f6f09f0">
+   <rect x="10.08" y="10.08" width="592.8" height="123.4464"/>
+  </clipPath>
+ </defs>
+</svg>

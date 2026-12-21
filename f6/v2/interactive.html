@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="sv"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>K0021B · Pröva själv</title>
+<style>
+*{box-sizing:border-box}body{max-width:780px;margin:auto;padding:14px;color:#122b48;font:16px/1.4 Arial;background:#f1f7fa}header,section,label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}h2{font-size:19px;margin:0}button{background:white;border:1px solid #6492a2;color:#144564;border-radius:6px;padding:7px;cursor:pointer;font-size:14px}input{width:100%;margin:7px 0;accent-color:#096a69;height:25px}label{margin-top:11px}output{font-weight:bold}article{padding:9px 5px;background:white;text-align:center;flex:1 1 70px;border-radius:6px;font-size:14px}b{display:block;color:#075d64;font-size:20px}svg{display:block;width:100%;max-height:180px;margin:9px auto}p{margin:8px 0 0}text{font-family:Arial;fill:#162c46;font-size:15px}small{font-size:14px}strong{color:#8e3217} @media(max-width:420px){body{padding:9px}h2{font-size:17px}p{font-size:15px}article{flex-basis:40%}}
+</style>
+<header><h2 id="title"></h2><button id="reset">Återställ</button></header>
+<label for="control"><span id="what"></span><output id="value" for="control"></output></label>
+<input id="control" type="range">
+<div id="answer" aria-live="polite"></div>
+<noscript>Aktivera JavaScript eller använd tabellerna i kapitlet.</noscript>
+<script>
+const data={"median":{"train":[4.92222,35.96222,5.99685,-0.00974,0.58889,13.4],"val":[3.99167,22.21917,4.71372,-0.15811,1.74167,8.5],"pred":[41.1,41.1,41.1,41.1,41.1,41.1,41.1,41.1,41.1,41.1,41.1,41.1],"cv":[3.208333333333332,5.575,4.425,5.658333333333331],"leaves":0},"mean":{"train":[4.94938,35.61543,5.96787,0.0,-0.0,12.81111],"val":[3.89352,20.51466,4.52931,-0.06926,1.15278,7.91111],"pred":[41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889,41.68888888888889],"cv":[3.253703703703703,5.58425925925926,4.317592592592593,5.706018518518518],"leaves":0},"lin":{"train":[1.53855,3.41142,1.847,0.90422,-0.0,4.0594],"val":[1.80865,5.7892,2.40608,0.69826,-0.05093,5.76538],"pred":[41.02534099301689,49.35911852498475,47.63548569920829,42.162825676629424,36.82468189065602,48.87375204199189,36.41260711403878,38.98451251967816,45.223721649961135,38.36785523584872,41.53462206454934,48.30659491714128],"cv":[2.026842054141292,1.1069020932429716,1.5482698328032811,1.9187291900514818],"leaves":0},"1":{"train":[2.84625,10.38361,3.22236,0.70845,0.0,6.51429],"val":[3.02002,15.35978,3.91916,0.19942,0.86656,9.61818],"pred":[37.68181818181818,47.98571428571429,47.98571428571429,37.68181818181818,37.68181818181818,47.98571428571429,37.68181818181818,37.68181818181818,47.98571428571429,37.68181818181818,37.68181818181818,47.98571428571429],"cv":[2.859999999999997,3.5034374999999986,3.0163600891861795,2.8336507936507904],"leaves":2.0},"2":{"train":[1.40373,3.07988,1.75496,0.91352,-0.0,4.87692],"val":[2.65053,11.48649,3.38917,0.4013,-0.64269,7.22308],"pred":[40.07692307692308,50.38571428571429,50.38571428571429,40.07692307692308,34.22222222222222,50.38571428571429,40.07692307692308,40.07692307692308,45.58571428571429,40.07692307692308,40.07692307692308,50.38571428571429],"cv":[2.024189814814815,1.6473544973544978,1.4763888888888903,2.5147321428571416],"leaves":4.0},"3":{"train":[0.89317,1.36505,1.16835,0.96167,-0.0,3.275],"val":[2.75982,14.18957,3.7669,0.26041,-0.47583,8.825],"pred":[40.78888888888889,49.375,51.73333333333333,40.78888888888889,33.65714285714286,49.375,40.78888888888889,40.78888888888889,43.875,40.78888888888889,38.475,49.375],"cv":[2.427916666666667,2.3033333333333346,0.8877777777777768,2.259583333333335],"leaves":8.0},"4":{"train":[0.38843,0.35424,0.59518,0.99005,0.0,2.0],"val":[2.69028,11.88493,3.44745,0.38053,-0.2625,7.73333],"pred":[41.0,48.7,50.35,41.0,32.766666666666666,49.6,39.1,41.0,43.56666666666666,41.0,39.56666666666666,49.6],"cv":[2.279861111111112,3.0825,1.05,2.309920634920635],"leaves":16.0},"5":{"train":[0.16296,0.10269,0.32045,0.99712,0.0,1.4],"val":[2.7375,12.47063,3.53138,0.35001,-0.32917,8.0],"pred":[40.4,48.7,51.2,40.4,33.15,49.85,40.4,42.0,43.7,39.1,39.3,49.85],"cv":[2.213888888888889,3.408333333333333,1.5523809523809533,2.274999999999999],"leaves":23.0},"6":{"train":[0.04722,0.01708,0.1307,0.99952,0.0,0.55],"val":[3.025,14.53292,3.81221,0.24252,-0.65,7.8],"pred":[40.75,48.7,51.2,40.75,33.4,50.1,39.1,42.3,43.7,42.3,39.5,50.1],"cv":[2.1416666666666675,3.6694444444444443,1.5680555555555564,2.1527777777777772],"leaves":30.0},"7":{"train":[0.01852,0.00519,0.07201,0.99985,0.0,0.33333],"val":[3.20278,15.59454,3.94899,0.18718,-0.50278,7.8],"pred":[40.93333333333333,48.7,51.2,40.2,32.0,50.1,39.1,42.3,43.7,42.3,39.5,50.1],"cv":[2.1583333333333337,3.6100000000000008,1.5000000000000018,2.0250000000000004],"leaves":33.0},"8":{"train":[0.00556,0.00056,0.02357,0.99998,0.0,0.1],"val":[3.1,14.80333,3.84751,0.22842,-0.63333,7.8],"pred":[41.1,48.7,51.2,40.2,33.4,50.1,39.1,42.3,43.7,42.3,39.5,50.1],"cv":[2.1583333333333345,3.6916666666666664,1.4916666666666683,2.0416666666666665],"leaves":34.0},"9":{"train":[0.0,0.0,0.0,1.0,0.0,0.0],"val":[3.225,15.6375,3.95443,0.18494,-0.525,7.8],"pred":[41.2,48.7,51.2,40.2,32.0,50.1,39.1,42.3,43.7,42.3,39.5,50.1],"cv":[2.1583333333333345,3.574999999999999,1.6000000000000008,2.0416666666666665],"leaves":35.0},"10":{"train":[0.0,0.0,0.0,1.0,0.0,0.0],"val":[3.225,15.6375,3.95443,0.18494,-0.525,7.8],"pred":[41.2,48.7,51.2,40.2,32.0,50.1,39.1,42.3,43.7,42.3,39.5,50.1],"cv":[2.1583333333333345,3.6124999999999985,1.6000000000000008,2.0416666666666665],"leaves":35.0},"None":{"train":[0.0,0.0,0.0,1.0,0.0,0.0],"val":[3.225,15.6375,3.95443,0.18494,-0.525,7.8],"pred":[41.2,48.7,51.2,40.2,32.0,50.1,39.1,42.3,43.7,42.3,39.5,50.1],"cv":[2.1583333333333345,3.6833333333333322,1.6000000000000008,2.0416666666666665],"leaves":35.0},"labels":["B05","B06","B07","B11","B13","B20","B31","B35","B47","B48","B52","B54"],"y":[40.1,49.6,44.7,42.9,36.2,48.6,39.7,39.5,42.3,36.5,47.3,46.7],"prob":[0.5555555555555556,1.0,1.0,1.0,0.0,1.0,0.0,0.5555555555555556,1.0,0.5555555555555556,1.0,1.0],"clusters":{"2":{"inertia":35.0538690139408,"sil":0.4524393387436245,"labels":[1,0,1,0,0,0,1,0,1,1,1,0,0,1,1,1,1,0,1,0,0,1,0,1,0,0,1,1,0,0,0,1,0,1,0,0]},"3":{"inertia":22.30876250022476,"sil":0.45364177962219565,"labels":[2,1,0,1,1,1,0,1,0,0,2,1,1,2,0,2,2,1,2,1,1,0,1,0,1,1,0,0,1,1,1,0,1,2,0,1]},"4":{"inertia":13.111939684824433,"sil":0.4580794330893609,"labels":[3,0,1,0,2,2,1,2,1,1,3,2,2,3,1,3,3,2,3,0,0,1,0,1,0,2,1,1,0,0,2,1,2,3,0,0]},"5":{"inertia":10.487750381615605,"sil":0.42246761587010495,"labels":[3,0,1,0,4,4,1,4,2,2,3,4,4,3,2,3,3,4,3,0,0,1,0,1,0,4,2,1,0,0,4,1,4,3,2,0]},"6":{"inertia":8.31725728317647,"sil":0.4133899407510686,"labels":[0,4,3,5,2,2,3,2,1,1,0,2,2,4,1,0,0,2,0,4,5,1,4,3,4,2,1,3,5,4,2,3,2,0,5,4]}},"raw":[2.0195383005631355,1.196029556535332,1.6480010918565118,1.8633735823495272],"xy":[[386.9,162.1],[253.0,60.4],[129.3,142.9],[171.6,49.4],[430.4,57.6],[416.5,45.2],[159.5,155.2],[355.8,37.0],[115.6,93.4],[20.0,115.4],[407.6,145.6],[347.1,21.9],[404.9,70.0],[244.4,109.9],[86.0,86.5],[250.6,138.8],[297.7,160.8],[396.9,83.8],[292.0,166.2],[294.3,34.2],[167.5,38.4],[31.6,130.5],[233.4,71.4],[122.9,149.8],[219.4,50.7],[441.0,60.4],[132.8,118.1],[45.4,164.9],[156.2,15.0],[293.3,63.1],[346.9,50.7],[61.1,169.0],[375.7,85.1],[246.1,151.1],[96.3,53.5],[265.4,63.1]]}, el=id=>document.getElementById(id);
+const configs={
+fel:['Ett fel bland fyra','Fel för prov 4',-10,10,8],
+klass:['Vilka recept byter klass?','Tröskel för klass 1',0,100,50],
+trad:['När slutar trädet bli bättre?','Maximalt djup',1,10,2],
+km:['Hur många grupper ser du?','Antal kluster',2,6,3],
+cv:['Två modeller på samma recept','Valideringsdel',1,4,1]};
+let mode='__MODE__';
+if(!Object.hasOwn(configs,mode))mode=new URLSearchParams(location.search).get('mode');
+if(!Object.hasOwn(configs,mode))mode='fel';
+const [title,what,min,max,start]=configs[mode],slider=el('control');
+el('title').textContent=title;el('what').textContent=what;
+slider.min=min;slider.max=max;slider.value=start;
+const f=(n,d=2)=>Number(n).toFixed(d).replace('.',','),blue='#2459a0',orange='#af4020',green='#08756d';
+const line=(x,y,X,Y,c)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="2"/>';
+const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle">'+t+'</text>';
+const dot=(x,y,c,r=5)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const cards=items=>'<section>'+items.map(([t,v])=>'<article>'+t+'<b>'+v+'</b></article>').join('')+'</section>';
+function update(){
+ const n=+slider.value;let v=n,info='',s='',p='',desc='';
+ if(mode==='fel'){
+  v=n+' MPa';desc='Residualer per prov i MPa';s=line(10,83,450,83,'#849faf');
+  [0,0,0,n].forEach((a,i)=>{let x=65+110*i,y=83-a*6;s+=line(x,83,x,y,blue)+dot(x,y,a<0?orange:green)+txt(x,y+(a<0?18:-9),a)+txt(x,179,'Prov '+(i+1))});
+  info=cards([['ME',f(n/4)],['MAE',f(Math.abs(n)/4)],['MSE (MPa²)',f(n*n/4)],['RMSE',f(Math.abs(n)/2)],['R²',f(1-n*n/136,3)]]);
+  p='Provvärden: 34, 40, 44, 50 MPa. De första tre prediktionerna är exakta. ME, MAE, RMSE i MPa, MSE i MPa²; R² saknar enhet. '+(Math.abs(n)===8?'Samma MAE som fyra fel på 2 MPa, men dubbelt så stor RMSE.':n===0?'Alla fyra prediktionerna stämmer.':'Modellen '+(n>0?'underskattar':'överskattar')+' prov 4. Byt tecken och följ ME.');
+ }else if(mode==='klass'){
+  v=f(n/100);let tp=0,tn=0,fp=[],fn=[];
+  data.prob.forEach((a,i)=>{let y=data.y[i]>=40,h=a>=n/100,id=data.labels[i];
+   if(y&&h)tp++;else if(!y&&!h)tn++;else (h?fp:fn).push(id);
+   let x=40+i%6*76,b=45+90*Math.floor(i/6);
+   s+=txt(x,b-21,id)+dot(x,b,h===y?green:orange,16)+'<text x="'+x+'" y="'+(b+5)+'" text-anchor="middle" style="fill:white">'+(+h)+'</text>'+txt(x,b+35,h===y?'rätt':h?'FP':'FN')
+  });
+  desc='Modellens klass och utfall för tolv recept';
+  info=cards([['Accuracy',f((tp+tn)/12)],['Precision',f(tp/(tp+fp.length))],['Recall',f(tp/8)],['F1',f(2*tp/(2*tp+fp.length+fn.length))]]);
+  p='TN '+tn+' · TP '+tp+' · <strong>FP '+(fp.join(', ')||'0')+' · FN '+(fn.join(', ')||'0')+'</strong><br>Poängen är 0, 5/9 eller 1. Vid tröskeln 0 räknas även poäng 0 som positiv.';
+ }else if(mode==='trad'){
+  const m=data[n];desc='MAE i MPa mot djup 1 till 10';s=line(30,151,448,151,'#91a7bd');
+  for(let j=0;j<=3;j++)s+=txt(14,156-40*j,j);
+  for(let i=1;i<=10;i++){
+   let x=i*44;s+=txt(x,176,i);
+   for(let [key,c] of [['train',blue],['val',orange]]){
+    let y=151-data[i][key][0]*40;if(i>1)s+=line(x-44,151-data[i-1][key][0]*40,x,y,c);
+    s+=dot(x,y,c,i===n?8:3)
+   }
+  }
+  info=cards([['Träning',f(m.train[0],3)],['Validering',f(m.val[0],3)],['Löv',m.leaves]]);
+  p='MAE i MPa. Blått visar träning, orange visar validering. '+(n===2?'Lägst valideringsfel av de tio djupen.':n===1?'Prova ett steg till. Vad händer med båda felen?':'Djup 2 ger lägre valideringsfel på just dessa tolv recept.');
+ }else if(mode==='km'){
+  let k=data.clusters[n],count=Array(n).fill(0);
+  desc='Vct ökar åt höger och cementhalt uppåt. Siffrorna visar grupptillhörighet.';
+  let colors=[blue,green,orange,'#693b96','#73471a','#394854'];
+  data.xy.forEach(([x,y],i)=>{let j=k.labels[i];count[j]++;s+=dot(x,y,colors[j],10)+'<text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" style="font-size:12px;fill:white">'+(j+1)+'</text>'});
+  info=cards([['Inertia',f(k.inertia)],['Silhuett',f(k.sil,3)]]);
+  p='Vct ökar åt höger och cementhalt uppåt. Antal recept per grupp är '+count.join(', ')+'. Punkter kan överlappa. Gruppnumren gäller bara för valt k.';
+ }else{
+  v='ABCD'[n-1];desc='De två linjära modellernas MAE i fyra valideringsdelar';
+  let a=data.lin.cv,b=data.raw;
+  for(let i=0;i<4;i++){let x=i*110+68;s+=txt(x,178,'ABCD'[i]);[a,b].forEach((m,j)=>{let q=x-24+48*j,y=150-m[i]*55;s+='<rect x="'+(q-17)+'" width="34" y="'+y+'" height="'+(150-y)+'" opacity="'+(i===n-1?1:.32)+'" fill="'+[blue,green][j]+'"/>'+txt(q,y-6,f(m[i]))})}
+  info=cards([['Vct + cement',f(a[n-1],3)],['Vatten + cement',f(b[n-1],3)]]);
+  p='MAE i MPa. '+(a[n-1]<b[n-1]?'Blå modell med vct':'Grön modell med vatten')+' har lägst fel i del '+v+'. Byt del. Vinner samma modell varje gång?';
+ }
+ el('value').textContent=v;slider.setAttribute('aria-valuetext',v);
+ el('answer').innerHTML=info+'<svg viewBox="0 0 460 185" role="img" aria-label="'+desc+'">'+s+'</svg><p>'+p+'</p>';
+}
+slider.oninput=update;el('reset').onclick=()=>{slider.value=start;update()};update();
+</script></html>
