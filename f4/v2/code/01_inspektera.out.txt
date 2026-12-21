@@ -1,0 +1,17 @@
+Hela filens form: (31, 10)
+Saknade värden (train):
+sample_id         0
+batch_id          0
+cement            0
+water             0
+age               1
+cement_type       0
+consistency       0
+fiber             0
+strength          0
+strength_class    0
+dtype: int64
+Identiska dubblettrader: 1
+Negativ vattenmängd (train):
+  sample_id  water
+4      P004    -10

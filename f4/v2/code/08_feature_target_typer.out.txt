@@ -1,0 +1,7 @@
+A: class   Hög  Låg
+mode            
+Eco       2    4
+Normal    4    2
+B: {'Hög': 11.67, 'Låg': 6.33}
+C: 0.86
+D: {'Eco': 5.5, 'Normal': 7.5}

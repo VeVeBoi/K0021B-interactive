@@ -1,0 +1,3 @@
+train 18 unika prov, 6 satser
+val 6 unika prov, 2 satser
+test 6 unika prov, 2 satser

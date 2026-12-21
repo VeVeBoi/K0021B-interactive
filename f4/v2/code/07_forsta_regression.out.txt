@@ -1,0 +1,3 @@
+Intercept: 1.00
+Lutning: 0.50
+Prediktion: 6.00 kWh

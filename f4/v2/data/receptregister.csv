@@ -1,0 +1,11 @@
+batch_id,cement,water,cement_type,consistency,fiber
+B01,320,192,A,medel,nej
+B02,380,171,B,hög,ja
+B03,300,165,C,låg,nej
+B04,400,160,A,medel,ja
+B05,340,170,B,hög,nej
+B06,290,188,C,låg,ja
+B07,350,168,A,medel,nej
+B08,310,180,C,låg,ja
+B09,390,172,B,hög,nej
+B10,330,204,A,medel,ja

@@ -1,0 +1,3 @@
+Rader: 425 fel: 106
+Original: 33.26 MPa
+Ändrade mål: 25.86 MPa

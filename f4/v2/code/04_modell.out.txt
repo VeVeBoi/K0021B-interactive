@@ -1,0 +1,4 @@
+Rådata: Input X contains NaN.
+MAE naiv: 1.84 MPa
+MAE verifierad: 0.99 MPa
+Prediktion: 41.46 MPa

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="414" viewBox="0 0 1040 414" role="img" aria-labelledby="tit desc">
+<title id="tit">Skillnad mellan annotering och augmentation</title><desc id="desc">En schematisk bild märks som spricka; två realistiska omvandlingar skapar träningsvarianter som behåller etiketten.</desc>
+<defs><g id="crack"><rect width="146" height="112" rx="4" fill="#e1e4e6" stroke="#a9b5bd"/><path d="M66 -1 L75 24 L63 45 L80 65 L69 83 L78 113" stroke="#354250" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 24 L33 33 M111 71 L127 70 M18 98 L36 86" stroke="#bec6ca" stroke-width="2"/></g><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6" fill="#143249"/></marker></defs>
+<rect width="1040" height="414" fill="white"/><g font-family="Arial,sans-serif" fill="#143249">
+<text x="24" y="33" font-weight="bold" font-size="21">Data annotation – lägg till rätt mål</text>
+<text x="550" y="33" font-weight="bold" font-size="21">Data augmentation – skapa varianter</text>
+<text x="24" y="61" font-size="15" fill="#53657c">Märk originalet enligt en tydlig definition.</text><text x="550" y="61" font-size="15" fill="#53657c">Förändra X utan att ändra y i detta fall.</text>
+<use href="#crack" x="30" y="94"/><text x="30" y="230" font-size="15">Originalbild</text>
+<path d="M188 149 H247" stroke="#143249" stroke-width="2" marker-end="url(#arrow)"/>
+<use href="#crack" x="266" y="94"/><rect x="321" y="94" width="38" height="112" rx="2" fill="none" stroke="#d65b23" stroke-width="3" stroke-dasharray="7 4"/>
+<rect x="266" y="220" width="146" height="32" fill="#fcebdc" rx="4"/><text x="339" y="241" font-size="15" text-anchor="middle" fill="#ab4519" font-weight="bold">y = spricka</text>
+<text x="24" y="293" font-size="15">Klassificering: en kategori för bilden.</text><text x="24" y="316" font-size="15">Lokalisering: lägg även till position.</text>
+<path d="M521 18 V339" stroke="#cad6df" stroke-width="1.5"/>
+<g transform="translate(568,94)"><use href="#crack"/></g><text x="568" y="230" font-size="15">Original (train)</text>
+<path d="M729 149 H766" stroke="#143249" stroke-width="2" marker-end="url(#arrow)"/>
+<g transform="translate(782,82) scale(.8) rotate(12 73 56)"><use href="#crack"/></g><text x="909" y="101" font-size="14">Rotation</text><text x="909" y="122" font-size="14" fill="#ab4519">y = spricka</text>
+<g transform="translate(791,201) scale(.8)"><use href="#crack" opacity=".67"/></g><text x="909" y="225" font-size="14">Ljusare</text><text x="909" y="246" font-size="14" fill="#ab4519">y = spricka</text>
+<rect x="24" y="356" width="992" height="43" fill="#e8f4ef" rx="5"/><text x="40" y="382" font-size="16" font-weight="bold" fill="#226b57">Dela först. Skapa varianter bara från train; håll validation och test oförändrade.</text>
+</g></svg>

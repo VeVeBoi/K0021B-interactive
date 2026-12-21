@@ -1,0 +1,6 @@
+vct: F = 17.60
+cement: F = 13.02
+age: F = 12.67
+water: F = 10.00
+Valda features: ['cement', 'vct']
+Shape: (18, 4) -> (18, 2)
