@@ -1,0 +1,135 @@
+[
+  {
+    "id": "01_first",
+    "title": "Första diagrammet",
+    "task": "Ändra ett värde i y. Förutsäg vilken punkt som flyttar sig.",
+    "code": "import matplotlib.pyplot as plt\n\nx = [0, 1, 2, 3, 4]\ny = [12.5, 13.0, 12.0, 12.8, 13.2]\n\nfig, ax = plt.subplots()\nax.plot(x, y, marker=\"o\")\nax.set_xlabel(\"Tid [min]\")\nax.set_ylabel(\"Flöde [L/s]\")\nplt.show()\n",
+    "figure": "figures/01_first.svg"
+  },
+  {
+    "id": "02_style",
+    "title": "Anpassa diagrammet",
+    "task": "Ändra färg, markör eller titel. Lägg märke till att datapunkterna inte ändras.",
+    "code": "import matplotlib.pyplot as plt\n\nx = [0, 1, 2, 3, 4]\ny = [12.5, 13.0, 12.0, 12.8, 13.2]\n\nfig, ax = plt.subplots()\nax.plot(x, y, color=\"tab:blue\", marker=\"o\",\n        linestyle=\"-\", label=\"Pump P01\")\nax.set_title(\"Flöde under fem minuter\")\nax.set_xlabel(\"Tid [min]\")\nax.set_ylabel(\"Flöde [L/s]\")\nax.grid(alpha=0.3)\nax.legend()\nplt.show()\n",
+    "figure": "figures/02_style.svg"
+  },
+  {
+    "id": "03_line",
+    "title": "Linjediagram",
+    "task": "Prova att ta bort marker='o'. Vad går inte längre att se direkt?",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"data/pump.csv\")\nfig, ax = plt.subplots()\nax.plot(df[\"minute\"], df[\"flow_L_s\"], marker=\"o\")\nax.set(xlabel=\"Tid [min]\", ylabel=\"Flöde [L/s]\")\nplt.show()\n",
+    "figure": "figures/03_line.svg"
+  },
+  {
+    "id": "04_scatter",
+    "title": "Spridningsdiagram",
+    "task": "Byt markör eller lägg till en punkt. Beskriver diagrammet ett samband eller en tidsordning?",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"data/load_deflection.csv\")\nfig, ax = plt.subplots()\nax.scatter(df[\"load_kN\"], df[\"deflection_mm\"])\nax.set(xlabel=\"Last [kN]\", ylabel=\"Nedböjning [mm]\")\nplt.show()\n",
+    "figure": "figures/04_scatter.svg"
+  },
+  {
+    "id": "05_bar",
+    "title": "Stapeldiagram",
+    "task": "Byt plats på två kategorier. Vad jämför vi i staplarna?",
+    "code": "import matplotlib.pyplot as plt\n\nsensors = [\"S01\", \"S02\", \"S03\"]\nmeans = [22, 18, 30]\nfig, ax = plt.subplots()\nax.bar(sensors, means)\nax.set_ylabel(\"Medeltöjning [µε]\")\nplt.show()\n",
+    "figure": "figures/05_bar.svg"
+  },
+  {
+    "id": "06_hist",
+    "title": "Histogram",
+    "task": "Ändra antal intervall (bins) från 6 till 3 eller 12. Varför ändras bilden av fördelningen?",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"data/pump.csv\")\nfig, ax = plt.subplots()\nax.hist(df[\"flow_L_s\"], bins=6, edgecolor=\"white\")\nax.set(xlabel=\"Flöde [L/s]\", ylabel=\"Antal observationer\")\nplt.show()\n",
+    "figure": "figures/06_hist.svg"
+  },
+  {
+    "id": "07_boxplot",
+    "title": "Lådagram",
+    "task": "Lägg till ett stort värde i B. Hur påverkas lådan och de enskilda punkterna?",
+    "code": "import matplotlib.pyplot as plt\n\nA = [20, 22, 19, 21, 23, 22, 21]\nB = [14, 20, 25, 16, 23, 27, 24]\nfig, ax = plt.subplots()\nax.boxplot([A, B])\nax.set_xticks([1, 2], [\"Försök A\", \"Försök B\"])\nax.set_ylabel(\"Töjning [µε]\")\nplt.show()\n",
+    "figure": "figures/07_boxplot.svg"
+  },
+  {
+    "id": "08_errorbar",
+    "title": "Feldiagram och spridning",
+    "task": "Ändra den andra standardavvikelsen. Notera att medelvärdet fortfarande är samma.",
+    "code": "import matplotlib.pyplot as plt\n\nx = [1, 2, 3]\nmedel = [22, 35, 48]\nsd = [2, 4, 3]\nfig, ax = plt.subplots()\nax.errorbar(x, medel, yerr=sd, fmt=\"o\", capsize=5,\n            label=\"Medel ± 1 standardavvikelse\")\nax.set(xlabel=\"Laststeg\", ylabel=\"Töjning [µε]\")\nax.legend()\nplt.show()\n",
+    "figure": "figures/08_errorbar.svg"
+  },
+  {
+    "id": "09_multi",
+    "title": "Flera dataserier",
+    "task": "Ta bort en rad med ax.plot och kontrollera att legenden följer med.",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"data/bridge.csv\")\nfig, ax = plt.subplots()\nfor col in [\"S01\", \"S02\", \"S03\"]:\n    ax.plot(df[\"time_s\"], df[col], label=col)\nax.set(xlabel=\"Tid [s]\", ylabel=\"Töjning [µε]\")\nax.legend()\nplt.show()\n",
+    "figure": "figures/09_multi.svg"
+  },
+  {
+    "id": "10_panels",
+    "title": "Subplots",
+    "task": "Byt plottningsordning. Varför bör flöde och tryck ha olika y-axlar?",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"data/pump.csv\")\nfig, axs = plt.subplots(3, 1, sharex=True, figsize=(7, 6),\n                        layout=\"constrained\")\naxs[0].plot(df[\"minute\"], df[\"flow_L_s\"])\naxs[0].set_ylabel(\"Flöde [L/s]\")\naxs[1].plot(df[\"minute\"], df[\"pressure_bar\"], color=\"tab:orange\")\naxs[1].set_ylabel(\"Tryck [bar]\")\naxs[2].plot(df[\"minute\"], df[\"temperature_C\"], color=\"tab:green\")\naxs[2].set_ylabel(\"Temperatur [°C]\")\naxs[2].set_xlabel(\"Tid [min]\")\nplt.show()\n",
+    "figure": "figures/10_panels.svg"
+  },
+  {
+    "id": "11_files",
+    "title": "Två filer, en figur",
+    "task": "Byt filordning eller lägg till en markör. Krävs merge för att jämföra kurvorna?",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nA = pd.read_csv(\"data/forsok_A.csv\")\nB = pd.read_csv(\"data/forsok_B.csv\")\nfig, ax = plt.subplots()\nax.plot(A[\"position_m\"], A[\"strain_ue\"], \"o-\", label=\"Försök A\")\nax.plot(B[\"position_m\"], B[\"strain_ue\"], \"s-\", label=\"Försök B\")\nax.set(xlabel=\"Position [m]\", ylabel=\"Töjning [µε]\")\nax.legend()\nplt.show()\n",
+    "figure": "figures/11_files.svg"
+  },
+  {
+    "id": "12_equation",
+    "title": "Plotta en ekvation",
+    "task": "Ändra q, sedan L. Vad händer med maxmoment och kurvans längd?",
+    "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nL = 10\nq = 8\nx = np.linspace(0, L, 100)\nM = q * x * (L - x) / 2\n\nfig, ax = plt.subplots()\nax.plot(x, M)\nax.set(xlabel=\"Position [m]\", ylabel=\"Böjmoment [kNm]\")\nprint(\"Teoretiskt max:\", q * L**2 / 8, \"kNm\")\nplt.show()\n",
+    "figure": "figures/12_equation.svg"
+  },
+  {
+    "id": "13_overlay",
+    "title": "Beräkning och observation",
+    "task": "Ändra q till 6 kN/m. Är skillnaden mot observationspunkterna större eller mindre? Vilka antaganden behöver kontrolleras?",
+    "code": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\nobs = pd.read_csv(\"data/moment_obs.csv\")\nL = 10\nq = 8\nx = np.linspace(0, L, 100)\nM = q * x * (L - x) / 2\nfig, ax = plt.subplots()\nax.plot(x, M, label=\"Beräkning\")\nax.scatter(obs[\"position_m\"], obs[\"moment_kNm\"],\n           color=\"tab:orange\", label=\"Syntetiska observationer\")\nax.set(xlabel=\"Position [m]\", ylabel=\"Böjmoment [kNm]\")\nax.legend()\nplt.show()\n",
+    "figure": "figures/13_overlay.svg"
+  },
+  {
+    "id": "14_dtype",
+    "title": "Felaktig datatyp",
+    "task": "Förutsäg vad som händer med x-axeln om tal representeras som text.",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nx = [\"1\", \"5\", \"2\", \"10\"]\ny = [1, 4, 2, 3]\nfig, axs = plt.subplots(1, 2, figsize=(8, 3.2), layout=\"constrained\")\naxs[0].scatter(x, y)\naxs[0].set_title(\"Text: kategori\")\naxs[1].scatter(pd.to_numeric(x), y)\naxs[1].set_title(\"Tal: numerisk skala\")\nfor ax in axs:\n    ax.set(xlabel=\"x\", ylabel=\"y\")\nplt.show()\n",
+    "figure": "figures/14_dtype.svg"
+  },
+  {
+    "id": "15_datetime",
+    "title": "Tid som text eller datetime",
+    "task": "Ändra sista klockslaget. Jämför avståndet mellan punkterna i figurerna.",
+    "code": "import pandas as pd\nimport matplotlib.pyplot as plt\n\ntime = [\"2027-01-18 08:00\", \"2027-01-18 08:01\",\n        \"2027-01-18 08:10\", \"2027-01-18 08:12\"]\nflow = [12.5, 13.0, 12.0, 12.8]\ndf = pd.DataFrame({\"time\": time, \"flow\": flow})\ndf[\"datetime\"] = pd.to_datetime(df[\"time\"], errors=\"coerce\")\ndf = df.sort_values(\"datetime\")\nfig, axs = plt.subplots(2, 1, figsize=(8, 5), layout=\"constrained\")\naxs[0].plot(df[\"time\"].str[-5:], df[\"flow\"], \"o-\")\naxs[0].set_title(\"Text: jämnt avstånd\")\naxs[1].plot(df[\"datetime\"], df[\"flow\"], \"o-\")\naxs[1].set_title(\"Datetime: verkligt tidsavstånd\")\nimport matplotlib.dates as mdates\naxs[1].xaxis.set_major_formatter(mdates.DateFormatter(\"%H:%M\"))\nfor ax in axs:\n    ax.set_ylabel(\"Flöde [L/s]\")\nprint(\"Ogiltiga tider:\", df[\"datetime\"].isna().sum())\nplt.show()\n",
+    "figure": "figures/15_datetime.svg"
+  },
+  {
+    "id": "16_clean",
+    "title": "Inspektera och konvertera",
+    "task": "Granska raderna först. Ska den ogiltiga markören ersättas med ett värde direkt?",
+    "code": "import pandas as pd\n\nraw = pd.read_csv(\"data/pump_dirty.csv\")\ndf = raw.copy()\ndf[\"time\"] = pd.to_datetime(df[\"time\"], errors=\"coerce\")\ndf[\"flow_L_s\"] = pd.to_numeric(df[\"flow_L_s\"], errors=\"coerce\")\ninvalid = raw[\"flow_L_s\"].notna() & df[\"flow_L_s\"].isna()\nprint(\"Värden som inte kunde konverteras:\")\nprint(raw.loc[invalid, [\"time\", \"flow_L_s\"]])\nprint(\"Saknade värden:\")\nprint(df.isna().sum())\nprint(\"Rader med upprepad tid:\")\nprint(df.loc[df.duplicated(\"time\", keep=False), [\"time\",\"flow_L_s\"]])\ndf = df.sort_values(\"time\")\n",
+    "figure": ""
+  },
+  {
+    "id": "17_gaps",
+    "title": "Saknade rader och NaN",
+    "task": "Ändra vilket index som saknas. Varför avslöjar inte en kontinuerlig linje alltid en lucka?",
+    "code": "import numpy as np\nimport matplotlib.pyplot as plt\n\nt = np.arange(7)\ny = np.array([10, 11, 12, 14, 13, 12, 11], dtype=float)\ny_nan = y.copy()\ny_nan[3] = np.nan\n\nfig, axs = plt.subplots(1, 3, figsize=(10, 3.2), sharey=True,\n                        layout=\"constrained\")\naxs[0].plot(t, y, \"o-\")\naxs[0].set_title(\"Komplett\")\nkeep = t != 3\naxs[1].plot(t[keep], y[keep], \"o-\")\naxs[1].set_title(\"Rad saknas\")\naxs[2].plot(t, y_nan, \"o-\")\naxs[2].set_title(\"NaN\")\nfor ax in axs:\n    ax.set_xlabel(\"Tid [min]\")\n    ax.set_xticks(t)\naxs[0].set_ylabel(\"Mätvärde\")\nplt.show()\n",
+    "figure": "figures/17_gaps.svg"
+  },
+  {
+    "id": "18_interpolate",
+    "title": "Interpolera en kort lucka",
+    "task": "Byt det andra kända värdet. Hur beräknas den orange punkten?",
+    "code": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({\"minute\":[0,1,2,3,4],\n                   \"temperature_C\":[8.0,8.2,np.nan,8.6,8.8]})\ndf[\"estimated\"] = df[\"temperature_C\"].interpolate(\n    method=\"linear\", limit_area=\"inside\")\nmissing = df[\"temperature_C\"].isna()\nfig, ax = plt.subplots()\nax.plot(df[\"minute\"], df[\"temperature_C\"], \"o-\", label=\"Mätt\")\nax.plot(df[\"minute\"], df[\"estimated\"], \"--\", color=\"tab:orange\",\n        label=\"Efter interpolation\")\nax.scatter(df.loc[missing, \"minute\"], df.loc[missing, \"estimated\"],\n           color=\"tab:orange\", zorder=5, label=\"Uppskattat\")\nax.set(xlabel=\"Tid [min]\", ylabel=\"Temperatur [°C]\")\nax.legend()\nprint(df.to_string(index=False))\nplt.show()\n",
+    "figure": "figures/18_interpolate.svg"
+  },
+  {
+    "id": "19_polyfit",
+    "title": "Anpassa en linje till data",
+    "task": "Ändra en observation och kör igen. Prova även grad 2 genom att använda np.polyval för koefficienterna.",
+    "code": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.read_csv(\"data/load_deflection.csv\")\nx = df[\"load_kN\"]\ny = df[\"deflection_mm\"]\ncoeff = np.polyfit(x, y, 1)\nx_line = np.linspace(x.min(), x.max(), 100)\ny_line = np.polyval(coeff, x_line)\nfig, ax = plt.subplots()\nax.scatter(x, y, label=\"Observationer\")\nax.plot(x_line, y_line, color=\"tab:orange\", label=\"Anpassad linje\")\nax.set(xlabel=\"Last [kN]\", ylabel=\"Nedböjning [mm]\")\nax.legend()\nprint(\"Koefficienter:\", coeff)\nprint(\"Uppskattad nedböjning vid 35 kN:\", round(np.polyval(coeff,35),2), \"mm\")\nplt.show()\n",
+    "figure": "figures/19_polyfit.svg"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "01_first": "",
+  "02_style": "",
+  "03_line": "",
+  "04_scatter": "",
+  "05_bar": "",
+  "06_hist": "",
+  "07_boxplot": "",
+  "08_errorbar": "",
+  "09_multi": "",
+  "10_panels": "",
+  "11_files": "",
+  "12_equation": "Teoretiskt max: 100.0 kNm\n",
+  "13_overlay": "",
+  "14_dtype": "",
+  "15_datetime": "Ogiltiga tider: 0\n",
+  "16_clean": "Värden som inte kunde konverteras:\n                  time flow_L_s\n3  2027-01-18 08:04:00        ?\nSaknade värden:\ntime             0\nminute           0\nflow_L_s         1\npressure_bar     0\ntemperature_C    1\ndtype: int64\nRader med upprepad tid:\n                  time  flow_L_s\n4  2027-01-18 08:03:00     13.09\n11 2027-01-18 08:03:00     13.09\n",
+  "17_gaps": "",
+  "18_interpolate": " minute  temperature_C  estimated\n      0            8.0        8.0\n      1            8.2        8.2\n      2            NaN        8.4\n      3            8.6        8.6\n      4            8.8        8.8\n",
+  "19_polyfit": "Koefficienter: [ 0.10314286 -0.19333333]\nUppskattad nedböjning vid 35 kN: 3.42 mm\n"
+}
